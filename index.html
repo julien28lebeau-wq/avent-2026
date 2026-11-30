@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>[hidden]{display:none!important}body{margin:0}img{max-width:100%}</style>
+<title>Calendrier de l'avent 2026</title>
+</head>
+<body>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap">
+<style>
+/* Layout: décembre 2026, chaque jour est un paquet cadeau sur une grille lundi-dimanche. Case figée jusqu'à sa date, puis devinette de 60 secondes et réponse. */
+:root {
+  --bg: #F5F4F7;
+  --surface: #FFFFFF;
+  --fg: #1D1A22;
+  --muted: #6B6573;
+  --line: #DEDAE4;
+  --accent: #6B2D5C;
+  --accent-fg: #FFFFFF;
+  --ok: #1F6F5C;
+  --warn: #B3261E;
+  --veil: rgba(21, 18, 25, .62);
+  --w0: #7A2E5B; --r0: #E3B866;
+  --w1: #2F6F5E; --r1: #F1E2C2;
+  --w2: #A63A3A; --r2: #F1E2C2;
+  --w3: #2D4A7A; --r3: #E3B866;
+  --w4: #8C6038; --r4: #F1E2C2;
+  --font-body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #151219;
+    --surface: #1F1B25;
+    --fg: #F0EDF3;
+    --muted: #A59EAE;
+    --line: #3A3342;
+    --accent: #D79AC8;
+    --accent-fg: #2A1226;
+    --ok: #6FD0B6;
+    --warn: #FF8A80;
+    --veil: rgba(0, 0, 0, .7);
+    --w0: #5E2246; --r0: #D9B06A;
+    --w1: #1F5446; --r1: #E6D6B4;
+    --w2: #7F2B2B; --r2: #E6D6B4;
+    --w3: #223A63; --r3: #D9B06A;
+    --w4: #6B4A2B; --r4: #E6D6B4;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #151219;
+  --surface: #1F1B25;
+  --fg: #F0EDF3;
+  --muted: #A59EAE;
+  --line: #3A3342;
+  --accent: #D79AC8;
+  --accent-fg: #2A1226;
+  --ok: #6FD0B6;
+  --warn: #FF8A80;
+  --veil: rgba(0, 0, 0, .7);
+  --w0: #5E2246; --r0: #D9B06A;
+  --w1: #1F5446; --r1: #E6D6B4;
+  --w2: #7F2B2B; --r2: #E6D6B4;
+  --w3: #223A63; --r3: #D9B06A;
+  --w4: #6B4A2B; --r4: #E6D6B4;
+  color-scheme: dark;
+}
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.45;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 24px 48px;
+}
+body.lock { overflow: hidden; }
+.wrap { max-width: 1000px; margin: 0 auto; }
+h1 { font-family: var(--font-display); font-weight: 600; font-size: 32px; line-height: 1.1; margin: 0; text-wrap: balance; }
+.sub { color: var(--muted); font-size: 14px; margin: 6px 0 0; max-width: 60ch; }
+.intro { margin: 14px 0 0; font-size: 15px; min-height: 22px; }
+.note { margin: 4px 0 14px; min-height: 20px; font-size: 13px; color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+button { font-family: inherit; }
+
+.cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px 12px; }
+.wdh { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; padding: 0 4px; }
+.blank { min-height: 0; }
+
+.box { position: relative; margin-top: 20px; display: flex; flex-direction: column; min-width: 0; border: 0; padding: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.box > span { display: block; }
+.c0 { --wrap: var(--w0); --rib: var(--r0); }
+.c1 { --wrap: var(--w1); --rib: var(--r1); }
+.c2 { --wrap: var(--w2); --rib: var(--r2); }
+.c3 { --wrap: var(--w3); --rib: var(--r3); }
+.c4 { --wrap: var(--w4); --rib: var(--r4); }
+.bow { position: absolute; left: 50%; top: -19px; transform: translateX(-50%); width: 46px; height: 28px; z-index: 3; pointer-events: none; }
+.bow svg { display: block; }
+.bow path, .bow circle { fill: var(--rib); stroke: rgba(0, 0, 0, .35); stroke-width: 1; }
+.lid { position: relative; z-index: 2; margin: 0 -4px; background: var(--wrap); border-radius: 8px 8px 3px 3px; padding: 11px 12px 7px; display: flex !important; justify-content: space-between; align-items: baseline; color: #fff; box-shadow: inset 0 -1px 0 rgba(0, 0, 0, .25); overflow: hidden; }
+.lid::after { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 16px; transform: translateX(-50%); background: var(--rib); opacity: .95; }
+.gbody { position: relative; flex: 1; background: var(--wrap); border-radius: 0 0 8px 8px; padding: 10px 8px 12px; display: flex !important; flex-direction: column; overflow: hidden; }
+.gbody::before { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 14px; transform: translateX(-50%); background: var(--rib); opacity: .95; }
+.num { position: relative; z-index: 1; font-family: var(--font-display); font-size: 20px; font-weight: 600; line-height: 1; color: #fff; }
+.wd { position: relative; z-index: 1; font-size: 12px; color: rgba(255, 255, 255, .88); }
+.tag { position: relative; z-index: 1; flex: 1; min-height: 62px; background: var(--surface); border-radius: 8px; padding: 8px; display: flex !important; flex-direction: column; align-items: center; justify-content: center; gap: 4px; text-align: center; font-size: 13px; line-height: 1.3; box-shadow: 0 1px 0 rgba(0, 0, 0, .2); overflow-wrap: anywhere; }
+.tag svg { width: 18px; height: 18px; stroke: var(--muted); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.tag small { font-size: 12px; color: var(--muted); }
+.off { display: none !important; }
+.cd-t { font-size: 16px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: .02em; }
+.cta { font-weight: 700; color: var(--accent); }
+.gn { font-weight: 500; }
+
+.st-locked { cursor: default; }
+.st-locked .lid, .st-locked .gbody { filter: saturate(.3) brightness(.92); }
+.st-ready .tag { box-shadow: inset 0 0 0 2px var(--accent); }
+.st-ready:hover .lid { transform: translateY(-2px); }
+.today::after { content: "Aujourd'hui"; position: absolute; right: -2px; top: -26px; z-index: 4; font-size: 11px; font-weight: 700; background: var(--accent); color: var(--accent-fg); border-radius: 99px; padding: 2px 8px; }
+@media (prefers-reduced-motion: no-preference) {
+  .st-ready .bow { animation: bob 2.4s ease-in-out infinite; }
+  .lid { transition: transform .15s; }
+  .st-shake { animation: shake .35s; }
+  @keyframes bob { 0%, 100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(-3px); } }
+  @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
+}
+
+.ov { position: fixed; inset: 0; z-index: 50; background: var(--veil); display: flex; align-items: center; justify-content: center; padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); overflow-y: auto; }
+.ov[hidden] { display: none; }
+.card { position: relative; overflow: hidden; width: 100%; max-width: 520px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px; margin: auto; }
+.ch { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+.ch h2 { font-family: var(--font-display); font-size: 20px; font-weight: 600; margin: 0; }
+.chip { font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--accent); }
+.chip.low { color: var(--warn); }
+.prog { height: 4px; border-radius: 4px; background: var(--line); overflow: hidden; margin-bottom: 16px; }
+.prog > i { display: block; height: 100%; background: var(--accent); transform-origin: left center; }
+.riddle { white-space: pre-line; font-family: var(--font-display); font-size: 21px; line-height: 1.45; margin: 0 0 16px; text-wrap: pretty; }
+.fl { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+.in { width: 100%; font: inherit; font-size: 16px; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+.acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.btn { font: inherit; font-size: 14px; padding: 9px 16px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; }
+.btn.primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
+.rq { white-space: pre-line; font-size: 13px; color: var(--muted); font-style: italic; margin: 0 0 14px; }
+.ra { font-size: 14px; margin: 0 0 12px; }
+.rl { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin: 0 0 2px; }
+.cf { position: absolute; left: 50%; top: 40%; width: 8px; height: 12px; border-radius: 2px; background: var(--c); opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-in .rq, .reveal-in .ra, .reveal-in .rl { animation: fadeUp .45s ease-out both; }
+  .reveal-in .rv { animation: popIn .8s cubic-bezier(.2, 1.5, .4, 1) .3s both; }
+  .cf { animation: burst 1.6s ease-out var(--d) forwards; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  @keyframes popIn { 0% { opacity: 0; transform: scale(.6); filter: blur(6px); } 60% { opacity: 1; filter: blur(0); } 100% { opacity: 1; transform: scale(1); filter: blur(0); } }
+  @keyframes burst {
+    0% { opacity: 1; transform: translate(0, 0) rotate(0); }
+    35% { opacity: 1; transform: translate(calc(var(--x) * .75), calc(var(--y) * -1)) rotate(calc(var(--r) * .5)); }
+    100% { opacity: 0; transform: translate(var(--x), 170px) rotate(var(--r)); }
+  }
+}
+.rv { font-family: var(--font-display); font-size: 26px; line-height: 1.2; font-weight: 600; margin: 0; text-wrap: balance; }
+
+@media (max-width: 760px) {
+  .cal { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .wdh, .blank { display: none; }
+  h1 { font-size: 27px; }
+}
+@media (max-width: 359px) {
+  .cal { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+</style>
+
+<div class="wrap">
+  <h1>Calendrier de l'avent</h1>
+  <p class="sub">Décembre 2026. Une case s'ouvre chaque jour à partir de minuit. La devinette reste affichée 60 secondes, le temps de tenter une réponse.</p>
+  <p class="intro" id="intro"></p>
+  <p class="note" id="note" role="status" aria-live="polite"></p>
+  <div class="cal" id="cal"></div>
+</div>
+
+<div class="ov" id="ov" hidden role="dialog" aria-modal="true" aria-labelledby="ov-title">
+  <div class="card">
+    <div class="ch">
+      <h2 id="ov-title">Jour</h2>
+      <span class="chip" id="ov-chip" aria-hidden="true"></span>
+    </div>
+    <div id="p-riddle">
+      <div class="prog" aria-hidden="true"><i id="ov-bar"></i></div>
+      <p class="riddle" id="ov-riddle"></p>
+      <form id="ov-form" autocomplete="off">
+        <label class="fl" for="ov-input">Ta réponse</label>
+        <input class="in" type="text" id="ov-input" autocomplete="off" autocapitalize="sentences" spellcheck="false">
+        <div class="acts"><button type="submit" class="btn primary" id="ov-go">Valider</button></div>
+      </form>
+    </div>
+    <div id="p-reveal" hidden>
+      <p class="rq" id="rv-riddle"></p>
+      <p class="ra" id="rv-att"></p>
+      <p class="rl">C'était</p>
+      <p class="rv" id="rv-ans"></p>
+      <div class="acts"><button type="button" class="btn primary" id="ov-close">Fermer</button></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var DAYS = [{"r": "Je suis le souvenir d'un été qu'on a mis en boîte. On m'a cuit jusqu'à ce que je tienne debout et le sucre m'a figé comme une photographie.", "a": "Mini coffret de pâtes de fruits"}, {"r": "Nous mordons sans jamais mâcher. Ce qui dépassait rentre dans le rang d'un seul clic.", "a": "Barrettes Nocibé"}, {"r": "Je n'ai ni goût ni couleur et je ne désaltère personne. Je ramasse sans rien arracher ce qui ne devait pas dormir sur ton visage.", "a": "Eau micellaire"}, {"r": "Je me consume pour éclairer. On m'allume sans prise ni interrupteur et je pleure sans être triste.", "a": "Bougie Durance cachemire"}, {"r": "Je suis un habit sans corps. On s'enveloppe de moi sans m'enfiler et mon domaine est un siège pour plusieurs.", "a": "Plaid"}, {"r": "Je n'ai jamais rien vu et pourtant je cache tout. Je suis la seule chose que tu portes pour ne rien regarder.", "a": "Masque de nuit en satin"}, {"r": "Nous sommes une petite équipe dans une seule boîte. Ensemble nous veillons à ce que l'eau reste là où elle est utile.", "a": "Coffret Byoma So Hydrating"}, {"r": "Je fais de la mousse avec rien d'autre que de l'eau et tes mains. Je m'amincis à chaque fois que tu t'en sers.", "a": "Savon jasmin"}, {"r": "Je suis le seul à qui tu demandes toujours la même chose avant de sortir. Je n'ai pas de mémoire mais je ne te mens jamais.", "a": "Miroir de poche"}, {"r": "Mon fil a fait des boucles avant de t'habiller. Je porte la couleur de ce qu'il y a au-dessus du toit quand rien n'y passe.", "a": "Pull bleu Zara"}, {"r": "Nous sommes quatre et nous ne servons que quand tu ne fais rien. Tu nous poses et tu nous oublies et ta peau nous remercie.", "a": "Coffret masques Biodance Real Deep Mask"}, {"r": "Je suis le contraire de ce qu'on porte pour impressionner. Une corde ajuste ma taille et ma journée préférée est celle où tu ne sors pas.", "a": "Jogging Zara"}, {"r": "Nous sommes trois petits souffles qui ne vivent que quelques heures. On ne nous respire pas : on nous laisse nous poser sur toi.", "a": "Trio de mini brumes Sephora Collection"}, {"r": "Je suis dorée et glissante mais je n'ai jamais touché une poêle. Il me faut de l'eau pour devenir ce que je suis : un nuage blanc qui t'enveloppe.", "a": "Huile de douche L'Occitane"}, {"r": "Je suis un petit cône qui ne peut pas rester entier. Quand on me réveille je m'élève et il ne reste de moi qu'une odeur.", "a": "Encens en cônes Rituals"}, {"r": "Le mot lait est dans mon nom mais personne ne me boit. Je fais trois choses à la fois et la meilleure est de ne pas me faire remarquer.", "a": "Triple Care BB Milk"}, {"r": "Je suis la première à affronter le dehors et la dernière à sentir ta chaleur. Ma couleur est celle de ce qui bat sous ta poitrine.", "a": "Veste rouge Zara"}, {"r": "Nous sommes une fratrie de poche. Nos ancêtres ont été distillés dans la capitale mondiale des fleurs et chacun de nous porte un jardin différent.", "a": "Set de mini-parfums Fragonard"}, {"r": "Je suis né d'une ville du Gard et je ne suis plus bleu mais gris comme un ciel de novembre. Ma taille se croise sur ton ventre.", "a": "Jean gris taille croisée Bershka"}, {"r": "Je suis un pull qui a divorcé de lui-même. Mes deux côtés ne se retrouvent que quand des boutons les rapprochent.", "a": "Gilet Bershka"}, {"r": "Nous sommes deux : l'un mousse sur tes mains et l'autre est un petit lit qui l'empêche de se noyer.", "a": "Savon Belle de Paris et porte-savon Fragonard"}, {"r": "Je suis la première chose que tu mets et la dernière qu'on voit. On me trouve souvent dans un tiroir où personne ne regarde.", "a": "Culottes Etam"}, {"r": "On m'a coupé les bras à mi-chemin. Je ne suis ni tout à fait d'été ni tout à fait d'hiver mais je tiens chaud sur le tronc.", "a": "Pull manches courtes Bershka"}, {"r": "Je suis d'une seule pièce et de la couleur de la nuit sans lune. Je suis faite pour les soirs où les sapins brillent.", "a": "Robe noire Zara"}, {"r": "J'ai plus de dents qu'un loup et je n'en mords aucun. La maison qui me fabrique est née avant la tour Eiffel et une broderie me sert de bijou.", "a": "Peigne brodé Officine Universelle Buly"}];
+  var YEAR = 2026, MONTH = 11, DURATION = 60;
+  var WD = ['dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.'];
+  var KEY = 'avent-gf-v1';
+  var preview = false;
+  var store = {};
+  var cur = 0, endAt = 0, timerId = null, phase = '', sig = '';
+
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function loadStore() {
+    preview = location.hash === '#essai';
+    store = {};
+    if (preview) return;
+    try { store = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { store = {}; }
+  }
+  function save() {
+    if (preview) return;
+    try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {}
+  }
+  function openDate(d) { return Math.min(d, 21); }
+  function unlockTime(d) { return new Date(YEAR, MONTH, openDate(d)).getTime(); }
+  function isReady(d) { return preview || Date.now() >= unlockTime(d); }
+  function isToday(d) {
+    var n = new Date();
+    return n.getFullYear() === YEAR && n.getMonth() === MONTH && n.getDate() === d;
+  }
+  function wdOf(d) { return WD[new Date(YEAR, MONTH, d).getDay()]; }
+  function readySig() {
+    var s = '';
+    for (var d = 1; d <= 25; d++) s += isReady(d) ? '1' : '0';
+    return s + (isToday(1) ? 't' : '');
+  }
+
+  var LOCK = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>';
+  var BOW = '<svg viewBox="0 0 46 28" width="46" height="28" aria-hidden="true"><path d="M23 22 C10 26 2 18 8 8 C13 2 21 10 23 22 Z"></path><path d="M23 22 C36 26 44 18 38 8 C33 2 25 10 23 22 Z"></path><circle cx="23" cy="20" r="4"></circle></svg>';
+
+  function render() {
+    var cal = $('cal');
+    cal.innerHTML = '';
+    sig = readySig();
+    ['lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.', 'dim.'].forEach(function (w) {
+      cal.appendChild(el('div', 'wdh', w));
+    });
+    var offset = (new Date(YEAR, MONTH, 1).getDay() + 6) % 7;
+    for (var k = 0; k < offset; k++) cal.appendChild(el('div', 'blank'));
+    var ready = 0, opened = 0, nextLocked = 0;
+    for (var d = 1; d <= 25; d++) {
+      (function (d) {
+        var st = store[d] ? 'open' : (isReady(d) ? 'ready' : 'locked');
+        if (st === 'open') opened++;
+        else if (st === 'ready') ready++;
+        else if (!nextLocked) nextLocked = d;
+        var b = el('button', 'box c' + ((d - 1) % 5) + ' st-' + st + (isToday(d) ? ' today' : ''));
+        b.type = 'button';
+        b.setAttribute('data-day', String(d));
+        var label = 'Jour ' + d + ', ' + (st === 'locked' ? 'pas encore ouvert' : st === 'ready' ? 'à ouvrir' : 'ouvert');
+        b.setAttribute('aria-label', label);
+        if (st === 'locked') b.setAttribute('aria-disabled', 'true');
+        var bow = el('span', 'bow'); bow.innerHTML = BOW;
+        var lid = el('span', 'lid');
+        lid.appendChild(el('span', 'num', String(d)));
+        lid.appendChild(el('span', 'wd', wdOf(d)));
+        var gb = el('span', 'gbody');
+        var tag = el('span', 'tag');
+        if (st === 'locked') {
+          var ic = el('span', 'cd-l'); ic.innerHTML = LOCK; tag.appendChild(ic);
+          tag.appendChild(el('span', 'cd-t off'));
+          tag.appendChild(el('small', null, 'Le ' + openDate(d) + ' déc.'));
+        } else if (st === 'ready') {
+          tag.appendChild(el('span', 'cta', 'Ouvrir'));
+        } else {
+          var gn = (DAYS[d - 1] && DAYS[d - 1].a) || 'Cadeau';
+          tag.appendChild(el('span', 'gn', gn));
+        }
+        gb.appendChild(tag);
+        b.appendChild(bow); b.appendChild(lid); b.appendChild(gb);
+        b.addEventListener('click', function () {
+          if (st === 'locked') {
+            showNote('Cette case s’ouvre le ' + openDate(d) + ' décembre.');
+            b.classList.remove('st-shake');
+            void b.offsetWidth;
+            b.classList.add('st-shake');
+            return;
+          }
+          openDay(d);
+        });
+        cal.appendChild(b);
+      })(d);
+    }
+    var intro = $('intro');
+    if (opened === 25) intro.textContent = 'Tous les cadeaux sont ouverts. Joyeux Noël !';
+    else if (ready) intro.textContent = ready === 1 ? 'Une case t’attend.' : ready + ' cases t’attendent.';
+    else if (nextLocked) intro.textContent = 'Rien à ouvrir pour l’instant. Prochaine case : le ' + openDate(nextLocked) + ' décembre.';
+    else intro.textContent = '';
+    tickClocks();
+  }
+
+  function tickClocks() {
+    var boxes = document.querySelectorAll('.st-locked');
+    for (var i = 0; i < boxes.length; i++) {
+      var b = boxes[i];
+      var d = parseInt(b.getAttribute('data-day'), 10);
+      var ms = unlockTime(d) - Date.now();
+      if (ms <= 0) { render(); return; }
+      var show = ms < 86400000 && (d === 1 || !!store[d - 1]);
+      var ct = b.querySelector('.cd-t');
+      var cl = b.querySelector('.cd-l');
+      ct.classList.toggle('off', !show);
+      cl.classList.toggle('off', show);
+      if (!show) continue;
+      var s = Math.floor(ms / 1000);
+      var h = Math.floor(s / 3600);
+      var m = Math.floor((s % 3600) / 60);
+      var sec = s % 60;
+      var p = function (n) { return (n < 10 ? '0' : '') + n; };
+      ct.textContent = p(h) + ':' + p(m) + ':' + p(sec);
+    }
+  }
+
+  var noteTimer = null;
+  function showNote(t) {
+    $('note').textContent = t;
+    clearTimeout(noteTimer);
+    noteTimer = setTimeout(function () { $('note').textContent = ''; }, 3500);
+  }
+
+  function tick() {
+    var ms = endAt - Date.now();
+    var s = Math.max(0, Math.ceil(ms / 1000));
+    var chip = $('ov-chip');
+    chip.textContent = s + ' s';
+    chip.className = 'chip' + (s <= 10 ? ' low' : '');
+    $('ov-bar').style.transform = 'scaleX(' + Math.max(0, ms / (DURATION * 1000)) + ')';
+    if (ms <= 0) finish(cur);
+  }
+
+  function openDay(d) {
+    cur = d;
+    var data = DAYS[d - 1] || {};
+    $('ov-title').textContent = 'Jour ' + d + ' · ' + wdOf(d) + ' ' + d + ' décembre';
+    $('ov').hidden = false;
+    document.body.classList.add('lock');
+    if (store[d]) { showReveal(d); return; }
+    if (!data.r) { finish(d); return; }
+    phase = 'riddle';
+    $('p-riddle').hidden = false;
+    $('p-reveal').hidden = true;
+    $('ov-chip').hidden = false;
+    $('ov-riddle').textContent = data.r;
+    $('ov-input').value = '';
+    endAt = Date.now() + DURATION * 1000;
+    tick();
+    clearInterval(timerId);
+    timerId = setInterval(tick, 200);
+    $('ov-input').focus();
+  }
+
+  function finish(d) {
+    clearInterval(timerId);
+    timerId = null;
+    var fresh = !store[d];
+    if (fresh) {
+      store[d] = { att: $('ov-input').value.trim() };
+      save();
+    }
+    showReveal(d, fresh);
+    render();
+  }
+
+  function burst() {
+    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var card = document.querySelector('.card');
+    var cols = ['var(--r0)', 'var(--r1)', 'var(--accent)', 'var(--w1)', 'var(--w2)', 'var(--w3)'];
+    var made = [];
+    for (var i = 0; i < 34; i++) {
+      var c = document.createElement('i');
+      c.className = 'cf';
+      c.setAttribute('aria-hidden', 'true');
+      c.style.setProperty('--c', cols[i % cols.length]);
+      c.style.setProperty('--x', Math.round(Math.random() * 300 - 150) + 'px');
+      c.style.setProperty('--y', Math.round(70 + Math.random() * 90) + 'px');
+      c.style.setProperty('--r', Math.round(Math.random() * 720 - 360) + 'deg');
+      c.style.setProperty('--d', (Math.random() * 0.25).toFixed(2) + 's');
+      card.appendChild(c);
+      made.push(c);
+    }
+    setTimeout(function () { made.forEach(function (n) { if (n.parentNode) n.parentNode.removeChild(n); }); }, 2200);
+  }
+
+  function showReveal(d, fresh) {
+    var data = DAYS[d - 1] || {};
+    phase = 'reveal';
+    $('p-riddle').hidden = true;
+    $('p-reveal').hidden = false;
+    $('ov-chip').hidden = true;
+    $('rv-riddle').textContent = data.r || '';
+    $('rv-riddle').hidden = !data.r;
+    var att = store[d] && store[d].att;
+    $('rv-att').textContent = att ? 'Ta réponse : ' + att : 'Tu n’as pas donné de réponse.';
+    $('rv-ans').textContent = data.a || '';
+    var pr = $('p-reveal');
+    pr.classList.remove('reveal-in');
+    if (fresh) {
+      void pr.offsetWidth;
+      pr.classList.add('reveal-in');
+      burst();
+    }
+    $('ov-close').focus();
+  }
+
+  function closeOv() {
+    if (phase !== 'reveal') return;
+    $('ov').hidden = true;
+    document.body.classList.remove('lock');
+    var b = $('cal').querySelector('[data-day="' + cur + '"]');
+    if (b) b.focus();
+  }
+
+  $('ov-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (phase === 'riddle') finish(cur);
+  });
+  $('ov-close').addEventListener('click', closeOv);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') closeOv();
+  });
+  $('ov').addEventListener('click', function (e) {
+    if (e.target === $('ov')) closeOv();
+  });
+  function refreshIfNeeded() { if (readySig() !== sig) render(); }
+  setInterval(refreshIfNeeded, 30000);
+  setInterval(tickClocks, 1000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) refreshIfNeeded(); });
+  window.addEventListener('hashchange', function () { loadStore(); render(); });
+
+  loadStore();
+  render();
+})();
+</script>
+
+</body>
+</html>
